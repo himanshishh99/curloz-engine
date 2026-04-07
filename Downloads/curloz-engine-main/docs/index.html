@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curloz Engine Docs</title>
+    <meta
+        name="description"
+        content="Curloz Engine is a lightweight Vulkan graphics engine focused on clarity, rapid prototyping, and readable C++ architecture."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="brand" href="#top">
+                <span class="brand-mark">CLZ</span>
+                <span class="brand-copy">
+                    <strong>Curloz Engine</strong>
+                    <span>Vulkan docs portal</span>
+                </span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                Menu
+            </button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Primary">
+                <a href="#overview">Overview</a>
+                <a href="#architecture">Architecture</a>
+                <a href="#lifecycle">Lifecycle</a>
+                <a href="#getting-started">Getting Started</a>
+                <a href="#roadmap">Roadmap</a>
+                <a class="nav-cta" href="https://github.com/curloz123/curloz-engine">GitHub</a>
+            </nav>
+        </header>
+
+        <main id="top">
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Minimal Vulkan, readable C++</p>
+                    <h1>Documentation for a small engine that stays close to the metal.</h1>
+                    <p class="hero-text">
+                        Curloz Engine is designed for learners and graphics programmers who want
+                        a compact Vulkan codebase without layers of hidden framework behavior.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#getting-started">Start Building</a>
+                        <a class="button button-secondary" href="#architecture">Explore Modules</a>
+                    </div>
+                </div>
+
+                <div class="hero-panel">
+                    <div class="panel-header">
+                        <span>engine-loop.cpp</span>
+                        <span>conceptual flow</span>
+                    </div>
+                    <pre class="code-card"><code>if (!clz::init()) return 1;
+
+while (!window::windowShouldClose()) {
+    window::update(0);
+    render::update(0);
+}
+
+render::cleanup();
+window::cleanup();</code></pre>
+                </div>
+            </section>
+
+            <section id="overview" class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Overview</p>
+                    <h2>What the project is optimized for</h2>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="feature-card">
+                        <h3>Direct Vulkan learning</h3>
+                        <p>Core systems stay visible, making it easier to trace how the renderer is assembled.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Fast prototyping</h3>
+                        <p>A compact project layout keeps build logic, shaders, and runtime modules easy to navigate.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Contributor friendly</h3>
+                        <p>The code is split into small responsibilities so new contributors can work module by module.</p>
+                    </article>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Language</span>
+                        <strong>C++17</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Graphics API</span>
+                        <strong>Vulkan 1.3+</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Build Tool</span>
+                        <strong>xmake</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Shader Toolchain</span>
+                        <strong>GLSL to SPIR-V</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section id="architecture" class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Architecture</p>
+                    <h2>Engine modules at a glance</h2>
+                </div>
+
+                <div class="module-stack">
+                    <article class="module-card">
+                        <div>
+                            <p class="module-kicker">Core entry point</p>
+                            <h3><code>base</code></h3>
+                        </div>
+                        <p>
+                            Coordinates startup, the main loop, and teardown. The public API is intentionally tiny:
+                            <code>init()</code>, <code>update()</code>, and <code>cleanup()</code>.
+                        </p>
+                        <span class="module-path">include/base.hpp · src/base.cpp</span>
+                    </article>
+
+                    <article class="module-card">
+                        <div>
+                            <p class="module-kicker">Platform integration</p>
+                            <h3><code>window</code></h3>
+                        </div>
+                        <p>
+                            Owns window creation, event polling, framebuffer extent queries, and Vulkan surface hooks
+                            needed by the renderer.
+                        </p>
+                        <span class="module-path">include/window/ · src/window/</span>
+                    </article>
+
+                    <article class="module-card">
+                        <div>
+                            <p class="module-kicker">Rendering pipeline</p>
+                            <h3><code>renderer</code></h3>
+                        </div>
+                        <p>
+                            Initializes Vulkan, creates the swapchain and pipeline, records command buffers, and
+                            presents frames.
+                        </p>
+                        <span class="module-path">include/renderer/ · src/renderer/</span>
+                    </article>
+
+                    <article class="module-card">
+                        <div>
+                            <p class="module-kicker">Runtime assets</p>
+                            <h3><code>assets</code></h3>
+                        </div>
+                        <p>
+                            Stores shader source and compiled SPIR-V artifacts used by the current sample rendering path.
+                        </p>
+                        <span class="module-path">assets/shaders/</span>
+                    </article>
+                </div>
+
+                <div class="repo-map">
+                    <div class="panel-header">
+                        <span>repository map</span>
+                        <span>high-level layout</span>
+                    </div>
+                    <pre><code>curloz-engine/
+├── assets/
+│   └── shaders/
+├── docs/
+├── include/
+│   ├── renderer/
+│   └── window/
+├── src/
+│   ├── renderer/
+│   └── window/
+└── xmake.lua</code></pre>
+                </div>
+            </section>
+
+            <section id="lifecycle" class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Render Lifecycle</p>
+                    <h2>How a frame moves through the engine</h2>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-step">
+                        <span>01</span>
+                        <h3>Initialize subsystems</h3>
+                        <p><code>clz::init()</code> starts window setup first, then boots the Vulkan renderer.</p>
+                    </article>
+                    <article class="timeline-step">
+                        <span>02</span>
+                        <h3>Build Vulkan state</h3>
+                        <p>Instance, validation layers, surface, device, queues, swapchain, shaders, pipeline, and sync primitives are created.</p>
+                    </article>
+                    <article class="timeline-step">
+                        <span>03</span>
+                        <h3>Run the frame loop</h3>
+                        <p>The engine polls the window, acquires a swapchain image, records commands, submits work, and presents the frame.</p>
+                    </article>
+                    <article class="timeline-step">
+                        <span>04</span>
+                        <h3>Clean shutdown</h3>
+                        <p>The renderer waits for the device to idle and destroys GPU resources before the window closes.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="getting-started" class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Getting Started</p>
+                    <h2>Build the current sample locally</h2>
+                </div>
+
+                <div class="two-column">
+                    <article class="info-card">
+                        <h3>Prerequisites</h3>
+                        <ul>
+                            <li>Git</li>
+                            <li>xmake 2.8.0 or newer</li>
+                            <li>Vulkan SDK 1.3 or newer</li>
+                            <li>A C++ compiler such as <code>clang++</code>, <code>g++</code>, or MSVC</li>
+                            <li><code>glslc</code> for compiling shaders</li>
+                        </ul>
+                    </article>
+
+                    <article class="info-card">
+                        <h3>Build commands</h3>
+                        <pre><code>xmake f -c
+xmake
+xmake run</code></pre>
+                        <p>
+                            The binary runs from the project root so relative shader paths continue to resolve under
+                            <code>assets/shaders/</code>.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="roadmap" class="section">
+                <div class="section-heading">
+                    <p class="eyebrow">Roadmap</p>
+                    <h2>Good next contributions</h2>
+                </div>
+
+                <div class="roadmap-grid">
+                    <article class="roadmap-card">
+                        <h3>Cross-platform xmake support</h3>
+                        <p>Improve toolchain discovery and runtime path handling for contributors building on Windows.</p>
+                    </article>
+                    <article class="roadmap-card">
+                        <h3>Automatic shader compilation</h3>
+                        <p>Add xmake hooks so GLSL changes generate updated SPIR-V artifacts during the build.</p>
+                    </article>
+                    <article class="roadmap-card">
+                        <h3>API reference integration</h3>
+                        <p>Publish generated Doxygen output alongside this guide so narrative docs and reference docs live together.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
